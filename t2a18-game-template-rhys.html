@@ -9,6 +9,7 @@
 <script>
 function setup(){
    theWorldRevolving()
+   myGameArea.start();
    gameOver = false
 }
 
@@ -146,37 +147,5 @@ function myCheckHit(){
 
 <img id="myImg01" style="position:absolute; width:150px; height:150px; top:200px; left:800px;"  src="Images/LawfulGood.png">
 <img id="myImg02" style="position:absolute; width:150px; height:150px; top:0px; left:800px;" src="Images/ChaoticEvil.png">
-
-
-<input type=button value="Up" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-   if(gameOver==false){
-     document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + speedB + 'px'
-     document.getElementById('hitbox01').style.top = parseInt(document.getElementById('hitbox01').style.top) + speedB + 'px'
-     myCheckHit()
-   }     // checks for all collisions
-}"><br><br>
-
-<input type=button value="Left" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-   if(gameOver==false){
-     document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + speedB + 'px'
-     document.getElementById('hitbox01').style.left = parseInt(document.getElementById('hitbox01').style.left) + speedB + 'px'
-     myCheckHit()}     // checks for all collisions
-}">
-
-<input type=button value="Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-   if(gameOver==false){
-     document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + speed + 'px'
-     document.getElementById('hitbox01').style.left = parseInt(document.getElementById('hitbox01').style.left) + speed + 'px'
-     myCheckHit()
-   }     // checks for all collisions
-}"><br><br>
-
-<input type=button value="Down" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-   if(gameOver==false){
-     document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + speed + 'px'
-     document.getElementById('hitbox01').style.top = parseInt(document.getElementById('hitbox01').style.top) + speed + 'px'
-     myCheckHit()
-   }     // checks for all collisions
-}"><br><br>
 
 
