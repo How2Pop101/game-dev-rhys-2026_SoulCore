@@ -89,7 +89,7 @@ window.addEventListener('keydown', (event) => {
     case "ArrowLeft":
         if(gameOver==false){
            let newPos = parseInt(document.getElementById('hitbox01').style.left) + speedB + 'px'
-           if (newPos <0){
+           if (newPos < 0 + 'px'){
            document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + speedB + 'px'
            document.getElementById('hitbox01').style.left = parseInt(document.getElementById('hitbox01').style.left) + speedB + 'px'
            myCheckHit()}
