@@ -65,48 +65,6 @@ function setup(){
    gameOver = false;
    load ()
 }
-while(let i=1; bossHP<=9;){
-   if(i==1){
-      if (paintA == false){
-         document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
-         document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
-         i=2
-         paintA = true
-      }
-   }
-   if(i==2){
-      if (paintB == false){
-         document.getElementById('hitbox04').style.top = Math.floor(Math.random()*1076) + 'px'
-         document.getElementById('hitbox04').style.left = Math.floor(Math.random()*1876) + 'px'
-         i=3
-         paintB = true
-      }
-   }
-   if(i==3){
-      if (paintC == false){
-         document.getElementById('hitbox05').style.top = Math.floor(Math.random()*1076) + 'px'
-         document.getElementById('hitbox05').style.left = Math.floor(Math.random()*1876) + 'px'
-         i=4
-         paintC = true
-      }
-   }
-   if(i==4){
-      if (paintD == false){
-         document.getElementById('hitbox06').style.top = Math.floor(Math.random()*1076) + 'px'
-         document.getElementById('hitbox06').style.left = Math.floor(Math.random()*1876) + 'px'
-         i=5
-         paintD = true
-      }
-   }
-   if(i==5){
-      if (paintE == false){
-         document.getElementById('hitbox07').style.top = Math.floor(Math.random()*1076) + 'px'
-         document.getElementById('hitbox07').style.left = Math.floor(Math.random()*1876) + 'px'
-         i=1
-         paintE = true
-      }
-   }
-}
 
 function slow(){
    speed = 5
@@ -237,6 +195,22 @@ function myCheckHit(){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox03').style.top = -9000 + 'px'
+   } else if(myHitOther('hitbox01','hitbox04')){
+      slow()
+      setInterval(unslow(), 10000)
+      document.getElementById('hitbox04').style.top = -9000 + 'px'
+   } else if(myHitOther('hitbox01','hitbox05')){
+      slow()
+      setInterval(unslow(), 10000)
+      document.getElementById('hitbox05').style.top = -9000 + 'px'
+   } else if(myHitOther('hitbox01','hitbox06')){
+      slow()
+      setInterval(unslow(), 10000)
+      document.getElementById('hitbox06').style.top = -9000 + 'px'
+   } else if(myHitOther('hitbox01','hitbox07')){
+      slow()
+      setInterval(unslow(), 10000)
+      document.getElementById('hitbox07').style.top = -9000 + 'px'
    }
 
 
