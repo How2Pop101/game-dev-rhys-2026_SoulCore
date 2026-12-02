@@ -7,20 +7,117 @@
 <br><br><br><br>
 
 <script>
+
+
+const timer = ms => new Promise(res => setTimeout(res, ms))
+
+async function load () { // We need to wrap the loop into an async function for this to work
+   while(let i=1; bossHP<=9;){
+      if(i==1){
+         if (paintA == false){
+            document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
+            i=2
+            paintA = true
+         }
+      }
+      if(i==2){
+         if (paintB == false){
+            document.getElementById('hitbox04').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox04').style.left = Math.floor(Math.random()*1876) + 'px'
+            i=3
+            paintB = true
+         }
+      }
+      if(i==3){
+         if (paintC == false){
+            document.getElementById('hitbox05').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox05').style.left = Math.floor(Math.random()*1876) + 'px'
+            i=4
+            paintC = true
+         }
+      }
+      if(i==4){
+         if (paintD == false){
+            document.getElementById('hitbox06').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox06').style.left = Math.floor(Math.random()*1876) + 'px'
+            i=5
+            paintD = true
+         }
+      }
+      if(i==5){
+         if (paintE == false){
+            document.getElementById('hitbox07').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox07').style.left = Math.floor(Math.random()*1876) + 'px'
+            i=1
+            paintE = true
+         }
+      }
+   }
+   console.log('paint blob ' + i + ' placed!')
+   await timer(10000); // then the created Promise can be awaited
+  }
+load ()
+
+   
 function setup(){
    theWorldRevolving();
    gameOver = false;
-   paintReady = true
+   load ()
+}
+while(let i=1; bossHP<=9;){
+   if(i==1){
+      if (paintA == false){
+         document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
+         document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
+         i=2
+         paintA = true
+      }
+   }
+   if(i==2){
+      if (paintB == false){
+         document.getElementById('hitbox04').style.top = Math.floor(Math.random()*1076) + 'px'
+         document.getElementById('hitbox04').style.left = Math.floor(Math.random()*1876) + 'px'
+         i=3
+         paintB = true
+      }
+   }
+   if(i==3){
+      if (paintC == false){
+         document.getElementById('hitbox05').style.top = Math.floor(Math.random()*1076) + 'px'
+         document.getElementById('hitbox05').style.left = Math.floor(Math.random()*1876) + 'px'
+         i=4
+         paintC = true
+      }
+   }
+   if(i==4){
+      if (paintD == false){
+         document.getElementById('hitbox06').style.top = Math.floor(Math.random()*1076) + 'px'
+         document.getElementById('hitbox06').style.left = Math.floor(Math.random()*1876) + 'px'
+         i=5
+         paintD = true
+      }
+   }
+   if(i==5){
+      if (paintE == false){
+         document.getElementById('hitbox07').style.top = Math.floor(Math.random()*1076) + 'px'
+         document.getElementById('hitbox07').style.left = Math.floor(Math.random()*1876) + 'px'
+         i=1
+         paintE = true
+      }
+   }
 }
 
-function createGlob(){
-   let paint = document.createElement("img")
-   paint.id = 'hitbox03'
-   paint.style.left = Math.floor(Math.random()*1600) + 'px'
-   paint.style.top = Math.floor(Math.random()*1076) + 'px'
-   paintReady = true
-   console.log('hiiii')
+function slow(){
+   speed = 5
+   speedB = -5
 }
+
+function unslow(){
+   speed = 10
+   speedB = -10
+}
+
 
    
 function theWorldRevolving(){
@@ -56,7 +153,12 @@ function theWorldRevolving(){
    let gameOver = true
    let speed = 10
    let speedB = -10
-   paintReady = false
+   let bossHP = 9
+   let paintA = false
+   let paintB = false
+   let paintC = false
+   let paintD = false
+   let paintE = false
    
    // global functions here
 function myHitOther(my1,my2){
@@ -73,14 +175,12 @@ function myHitOther(my1,my2){
        (left1   <=  right2 ) &&
        (top1    <=  bottom2) ){
        return true
+       return my2
    }
 }
 
 
-while(paintReady){
-      setTimeout(createGlob, 10000)
-      paintReady = false
-}
+
 
    
 window.addEventListener('keydown', (event) => {
@@ -133,8 +233,10 @@ function myCheckHit(){
       hit.play()
       setTimeout(loss, 3600)
       gameOver = true
-   } else if( myHitOther('hitbox01','hitbox03') ){
-      
+   } else if(myHitOther('hitbox01','hitbox03')){
+      slow()
+      setInterval(unslow(), 10000)
+      document.getElementById('hitbox03').style.top = -9000 + 'px'
    }
 
 
@@ -149,7 +251,11 @@ function myCheckHit(){
 
 <img id="hitbox01" style="position:absolute; width:100px; height:80px; top:260px; left:840px;" src="Images/Backgrounds/BG.png">
 <img id="hitbox02" style="position:absolute; width:124px; height:124px; top:13px; left:813px;" src="Images/Backgrounds/BG.png">
-<img id="hitbox03" style="position:absolute; width:124px; height:124px; top:-9000px; left:813px;" src="Images/Backgrounds/BG.png">
+<img id="hitbox03" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
+<img id="hitbox04" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
+<img id="hitbox05" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
+<img id="hitbox06" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
+<img id="hitbox07" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
 
 
 <img id="myImg01" style="position:absolute; width:150px; height:150px; top:200px; left:800px;"  src="Images/LawfulGood.png">
