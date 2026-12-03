@@ -22,7 +22,11 @@ async function task(i) {
 }
 function checkHP(){
     if(bossHP<=9){
-       load()
+       if(thresholdA = false){
+          load()
+          music.play()
+          thresholdA = true
+       }
     }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
@@ -141,6 +145,7 @@ function theWorldRevolving(){
    let paintC = false
    let paintD = false
    let paintE = false
+   let thresholdA = false
    
    // global functions here
 
