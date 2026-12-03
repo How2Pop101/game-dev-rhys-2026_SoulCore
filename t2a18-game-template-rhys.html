@@ -24,7 +24,7 @@ function checkHP(){
     if(bossHP<=9){
        if(thresholdA == false){
           load()
-          let music = new sound('audio/bossMus1.mp3', true)
+         
           music.play()
           console.log('first threshold broken!')
           thresholdA = true
@@ -91,14 +91,14 @@ async function load () { // We need to wrap the loop into an async function for 
 function timer(ms) { return new Promise(res => setTimeout(res, ms)); }
    
 function slow(){
-   speed += 5;
-   speedB += -5;
+   speed -= 5;
+   speedB -= -5;
    console.log('slowed');
 }
 
 function unslow(){
-   speed -= 5;
-   speedB -= -5;
+   speed += 5;
+   speedB += -5;
    console.log('unslowed');
 }
 
@@ -137,11 +137,11 @@ function theWorldRevolving(){
    let myGlobalX = 0
    let myClock
    let hit = new sound('audio/hit.mp3')
-   
+   let music = new sound('audio/bossMus1.mp3', true)
    let gameOver = true
    let speed = 10
    let speedB = -10
-   let bossHP = 9
+   let bossHP = 10
    let paintA = false
    let paintB = false
    let paintC = false
