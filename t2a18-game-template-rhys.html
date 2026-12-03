@@ -70,6 +70,11 @@ async function load () { // We need to wrap the loop into an async function for 
       }
       else{
          await task(6)
+         if(i==5){
+            i=1
+         }else{
+            i+=1
+         }
       }
    }
 }
@@ -210,27 +215,27 @@ function myCheckHit(){
    //paint hitboxes
    else if(myHitOther('hitbox01','hitbox03')){
       slow()
-      setTimeout(unslow(), 10000)
+      setTimeout(unslow, 10000)
       document.getElementById('hitbox03').style.top = -9000 + 'px'
       paintA == false
    } else if(myHitOther('hitbox01','hitbox04')){
       slow()
-      setTimeout(unslow(), 10000)
+      setTimeout(unslow, 10000)
       document.getElementById('hitbox04').style.top = -9000 + 'px'
       paintB == false
    } else if(myHitOther('hitbox01','hitbox05')){
       slow()
-      setTimeout(unslow(), 10000)
+      setTimeout(unslow, 10000)
       document.getElementById('hitbox05').style.top = -9000 + 'px'
       paintC == false
    } else if(myHitOther('hitbox01','hitbox06')){
       slow()
-      setTimeout(unslow(), 10000)
+      setTimeout(unslow, 10000)
       document.getElementById('hitbox06').style.top = -9000 + 'px'
       paintD == false
    } else if(myHitOther('hitbox01','hitbox07')){
       slow()
-      setTimeout(unslow(), 10000)
+      setTimeout(unslow, 10000)
       document.getElementById('hitbox07').style.top = -9000 + 'px'
       paintE == false
    }
