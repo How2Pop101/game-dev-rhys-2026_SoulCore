@@ -17,7 +17,7 @@ function setup(){
 }
 
 async function task(i) {
-  await timer(1000);
+  await timer(10000);
   console.log('paint blob ' + i + ' placed!');
 }
 function checkHP(){
@@ -73,7 +73,7 @@ async function load () { // We need to wrap the loop into an async function for 
          }
       }
       else{
-         await task(6)
+         await task (6)
          if(i==5){
             i=1
          }else{
