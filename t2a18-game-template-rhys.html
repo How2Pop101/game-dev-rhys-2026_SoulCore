@@ -205,26 +205,34 @@ function myCheckHit(){
       hit.play()
       setTimeout(loss, 3600)
       gameOver = true
-   } else if(myHitOther('hitbox01','hitbox03')){
+   } 
+   
+   //paint hitboxes
+   else if(myHitOther('hitbox01','hitbox03')){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox03').style.top = -9000 + 'px'
+      paintA == false
    } else if(myHitOther('hitbox01','hitbox04')){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox04').style.top = -9000 + 'px'
+      paintB == false
    } else if(myHitOther('hitbox01','hitbox05')){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox05').style.top = -9000 + 'px'
+      paintC == false
    } else if(myHitOther('hitbox01','hitbox06')){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox06').style.top = -9000 + 'px'
+      paintD == false
    } else if(myHitOther('hitbox01','hitbox07')){
       slow()
       setInterval(unslow(), 10000)
       document.getElementById('hitbox07').style.top = -9000 + 'px'
+      paintE == false
    }
 
 
