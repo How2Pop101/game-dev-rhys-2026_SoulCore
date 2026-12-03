@@ -11,18 +11,22 @@
 
 
 function setup(){
+   setInterval(checkHP, 100)
    theWorldRevolving();
    gameOver = false;
-   load ()
 }
 
 async function task(i) {
   await timer(1000);
   console.log('paint blob ' + i + ' placed!');
 }
-
+function checkHP(){
+    if(bossHP<=9){
+       load()
+    }
+}
 async function load () { // We need to wrap the loop into an async function for this to work
- for(let i=1; bossHP<=9;){
+ for(let i=1; true;){
       if(i==1){
          if (paintA == false){
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
@@ -105,11 +109,14 @@ function theWorldRevolving(){
    }, 100)
 }
    
-   function sound(src) {
+   function sound(src, loop) {
   this.sound = document.createElement("audio");
   this.sound.src = src;
   this.sound.setAttribute("preload", "auto");
   this.sound.setAttribute("controls", "none");
+  if(loop==true){
+     this.sound.setAttribute("loop", "true")
+  }
   this.sound.style.display = "none";
   document.body.appendChild(this.sound);
   this.play = function(){
@@ -124,6 +131,7 @@ function theWorldRevolving(){
    let myGlobalX = 0
    let myClock
    let hit = new sound('audio/hit.mp3')
+   let music = new sound('audio/bossMus1.mp3', true)
    let gameOver = true
    let speed = 10
    let speedB = -10
