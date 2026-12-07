@@ -64,7 +64,7 @@ function checkHP(){
 }
 async function load () { // We need to wrap the loop into an async function for this to work
  while(bossHP > 0){
-      else if(paintA == false){
+      if(paintA == false){
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
             paintA = true
