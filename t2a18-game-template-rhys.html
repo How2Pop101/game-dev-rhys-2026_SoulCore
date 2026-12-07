@@ -17,7 +17,7 @@ function setup(){
 }
 
 async function task(i) {
-  await timer(10000);
+  await timer(cooldown);
   console.log('paint blob ' + i + ' placed!');
 }
 function checkHP(){
@@ -30,11 +30,42 @@ function checkHP(){
           thresholdA = true
        }
     }
+    if(bossHP==8){
+       cooldown=9000
+    }
+   
+    if(bossHP==7){
+       cooldown=8000
+    }
+   
+    if(bossHP==6){
+       cooldown=7000
+    }
+   
+    if(bossHP==5){
+       cooldown=6000
+    }
+   
+    if(bossHP==4){
+       cooldown=5000
+    }
+   
+    if(bossHP==3){
+       cooldown=4000
+    }
+   
+    if(bossHP==2){
+       cooldown=3000
+    }
+   
+    if(bossHP==1          ){
+       cooldown=2000
+    }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
  for(let i=1; true;){
-      if(i==1){
-         if (paintA == false){
+      if(paintA == false){
+         if (i==1){
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
             i=2
@@ -42,8 +73,8 @@ async function load () { // We need to wrap the loop into an async function for 
             await task(1)
          }
       }
-      if(i==2){
-         if (paintB == false){
+      if(paintB == false){
+         if (i==2){
             document.getElementById('hitbox04').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox04').style.left = Math.floor(Math.random()*1876) + 'px'
             i=3
@@ -51,8 +82,8 @@ async function load () { // We need to wrap the loop into an async function for 
             await task(2)
          }
       }
-      if(i==3){
-         if (paintC == false){
+      if(paintC == false){
+         if (i==3){
             document.getElementById('hitbox05').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox05').style.left = Math.floor(Math.random()*1876) + 'px'
             i=4
@@ -60,8 +91,8 @@ async function load () { // We need to wrap the loop into an async function for 
             await task(3)
          }
       }
-      if(i==4){
-         if (paintD == false){
+      if(paintD == false){
+         if (i==4){
             document.getElementById('hitbox06').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox06').style.left = Math.floor(Math.random()*1876) + 'px'
             i=5
@@ -69,8 +100,8 @@ async function load () { // We need to wrap the loop into an async function for 
             await task(4)
          }
       }
-      if(i==5){
-         if (paintE == false){
+      if(paintE == false){
+         if (i==5){
             document.getElementById('hitbox07').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox07').style.left = Math.floor(Math.random()*1876) + 'px'
             i=1
@@ -135,7 +166,7 @@ function theWorldRevolving(){
    let myGlobalX = 0
    let myClock
    let hit = new sound('audio/hit.mp3')
-   let music = new sound('audio/5.32 VS. Marx (from Kirby Super Star).mp3')
+   let music = new sound('audio/5.32 VS. Marx (from Kirby Super Star).mp3', true)
    let gameOver = true
    let speed = 10
    let speedB = -10
@@ -146,6 +177,7 @@ function theWorldRevolving(){
    let paintD = false
    let paintE = false
    let thresholdA = false
+   let cooldown = 10000
    
    // global functions here
 
