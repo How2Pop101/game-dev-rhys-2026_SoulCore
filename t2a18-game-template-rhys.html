@@ -18,7 +18,7 @@ function setup(){
 
 async function task(i) {
   await timer(cooldown);
-  console.log('paint blob ' + i + ' placed!');
+  console.log('action ' + i + ' complete');
 }
 function checkHP(){
     if(bossHP<=9){
@@ -98,6 +98,16 @@ async function load () { // We need to wrap the loop into an async function for 
       }
    }
 }
+async function loadB () { // We need to wrap the loop into an async function for this to work
+ while(bossHP > 0){
+    if(barrierField == false && barrierPlayer == false){
+            document.getElementById('hitbox08').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox08').style.left = Math.floor(Math.random()*1876) + 'px'
+            barrierField = true
+    }
+    await task (7)
+ }
+}
 function timer(ms) { return new Promise(res => setTimeout(res, ms)); }
    
 function slow(){
@@ -159,6 +169,9 @@ function theWorldRevolving(){
    let paintE = false
    let thresholdA = false
    let cooldown = 10000
+   let barrierField = false
+   let barrierPlayer = false
+   let barLevel = 0
    
    // global functions here
 
@@ -232,11 +245,22 @@ function loss(){
 }
 
 function myCheckHit(){
-   if ( myHitOther('hitbox01','hitbox02') ){
-      hit.play()
-      setTimeout(loss, 3600)
-      gameOver = true
-   } 
+   if ( myHitOther('hitbox01','hitbox02') ){  
+      if(barrierPlayer == true){
+         barrierPlayer = false
+         document.getElementByID('myImg01').src = "Images/LawfulGood.png"
+         document.getElementByID('myImg01').style.left = 800 +'px'
+         document.getElementByID('myImg01').style.top = 200 + 'px'
+         document.getElementByID('hitbox01').style.left = 840 +'px'
+         document.getElementByID('hitbox01').style.top = 260 + 'px'
+         bossHP -= 1
+      }else{
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+      } 
+   }
    
    //paint hitboxes
    else if(myHitOther('hitbox01','hitbox03')){
@@ -269,6 +293,13 @@ function myCheckHit(){
       setTimeout(unslow, 10000)
       document.getElementById('hitbox07').style.top = -9000 + 'px'
       
+   } else if(myHitOther('hitbox01', 'hitbox08'){
+      barLevel +=1
+      barrierField = false
+      if (barLevel >= 5){
+         barrierPlayer = true
+         document.getElementByID('myImg01').src = "images/Galacta.png"
+      }
    }
 
 
@@ -290,6 +321,7 @@ function myCheckHit(){
 <img id="hitbox05" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
 <img id="hitbox06" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
 <img id="hitbox07" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
+<img id="hitbox08" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="images/Meticon.png">
 
 
 <img id="myImg01" style="position:absolute; width:150px; height:150px; top:200px; left:800px;"  src="Images/LawfulGood.png">
