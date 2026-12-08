@@ -296,6 +296,7 @@ function myCheckHit(){
    } else if(myHitOther('hitbox01', 'hitbox08')){
       barLevel +=1
       barrierField = false
+       document.getElementById('hitbox08').style.top = -9000 + 'px'
       if (barLevel >= 5){
          barrierPlayer = true
          document.getElementById('myImg01').src = "images/Galacta.png"
