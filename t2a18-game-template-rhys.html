@@ -248,11 +248,11 @@ function loss(){
 function myCheckHit(){
    if ( myHitOther('hitbox01','hitbox02') ){  
       if(barrierPlayer == true){
-         document.getElementByID('myImg01').src = "Images/LawfulGood.png"
-         document.getElementByID('myImg01').style.left = 800 +'px'
-         document.getElementByID('myImg01').style.top = 200 + 'px'
-         document.getElementByID('hitbox01').style.left = 840 +'px'
-         document.getElementByID('hitbox01').style.top = 260 + 'px'
+         document.getElementById('myImg01').src = "Images/LawfulGood.png"
+         document.getElementById('myImg01').style.left = 800 +'px'
+         document.getElementById('myImg01').style.top = 200 + 'px'
+         document.getElementById('hitbox01').style.left = 840 +'px'
+         document.getElementById('hitbox01').style.top = 260 + 'px'
          bossHP -= 1
          barrierPlayer = false
       }else{
