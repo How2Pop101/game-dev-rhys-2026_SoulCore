@@ -255,6 +255,7 @@ function myCheckHit(){
          document.getElementById('hitbox01').style.top = 260 + 'px'
          bossHP -= 1
          barrierPlayer = false
+         barlevel = 0
       }else{
          music.stop()
          hit.play()
@@ -297,7 +298,7 @@ function myCheckHit(){
       barLevel +=1
       barrierField = false
        document.getElementById('hitbox08').style.top = -9000 + 'px'
-      if (barLevel >= 5){
+      if (barLevel >= 4){
          barrierPlayer = true
          document.getElementById('myImg01').src = "images/Galacta.png"
       }
