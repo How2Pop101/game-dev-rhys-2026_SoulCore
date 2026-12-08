@@ -11,6 +11,7 @@
 
 
 function setup(){
+   loadB()
    theWorldRevolving();
    setInterval(checkHP, 100)
    gameOver = false;
@@ -261,7 +262,6 @@ function myCheckHit(){
          gameOver = true
       } 
    }
-   
    //paint hitboxes
    else if(myHitOther('hitbox01','hitbox03')){
       slow()
@@ -293,7 +293,7 @@ function myCheckHit(){
       setTimeout(unslow, 10000)
       document.getElementById('hitbox07').style.top = -9000 + 'px'
       
-   } else if(myHitOther('hitbox01', 'hitbox08'){
+   } else if(myHitOther('hitbox01', 'hitbox08')){
       barLevel +=1
       barrierField = false
       if (barLevel >= 5){
