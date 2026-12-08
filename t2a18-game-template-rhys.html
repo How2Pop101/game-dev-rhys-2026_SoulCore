@@ -248,13 +248,13 @@ function loss(){
 function myCheckHit(){
    if ( myHitOther('hitbox01','hitbox02') ){  
       if(barrierPlayer == true){
-         barrierPlayer = false
          document.getElementByID('myImg01').src = "Images/LawfulGood.png"
          document.getElementByID('myImg01').style.left = 800 +'px'
          document.getElementByID('myImg01').style.top = 200 + 'px'
          document.getElementByID('hitbox01').style.left = 840 +'px'
          document.getElementByID('hitbox01').style.top = 260 + 'px'
          bossHP -= 1
+         barrierPlayer = false
       }else{
          music.stop()
          hit.play()
