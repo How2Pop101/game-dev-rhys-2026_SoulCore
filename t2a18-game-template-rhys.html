@@ -29,38 +29,51 @@ function checkHP(){
           music.play()
           console.log('first threshold broken!')
           thresholdA = true
+          bgs = 2
        }
     }
     if(bossHP==8){
        cooldown=9000
+       bgs = 3
     }
    
     if(bossHP==7){
        cooldown=8000
+       bgs = 4
     }
    
     if(bossHP==6){
        cooldown=7000
+       bgs = 5
     }
    
     if(bossHP==5){
        cooldown=6000
+       bgs = 6
     }
    
     if(bossHP==4){
        cooldown=5000
+       bgs = 7
     }
    
     if(bossHP==3){
        cooldown=4000
+       bgs = 8
     }
    
     if(bossHP==2){
        cooldown=3000
+       bgs = 9
     }
    
-    if(bossHP==1          ){
+    if(bossHP==1){
        cooldown=2000
+       bgs = 10
+    }
+   if(bossHP<=0){
+       cooldown=1000000
+       bgs = 1
     }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
@@ -134,7 +147,7 @@ function theWorldRevolving(){
    clearInterval(myClock)
    let myTemp = '100px 0px'
    myClock = setInterval(function(){
-   myGlobalX -= 1
+   myGlobalX -= bgs
    let myY = myGlobalX 
    myTemp =  myGlobalX + 'px ' + myY + 'px'
    document.getElementById('myBody').style.backgroundPosition = myTemp
@@ -184,6 +197,7 @@ function theWorldRevolving(){
    let bossHit2 = new sound('audio/[9] WAV_9_GUESS_SE_YyTEggCatcher_EatBombExplode.wav')
    let collect = new sound('audio/[7] WAV_7_GUESS_SE_YyTEggCatcher_EatEgg.wav')
    let paintHit = new sound('audio/00001 - WAV_1_GUESS_SE_YyOmen_Nightmare_Attack2.bfwav.wav')
+   let bgs = 1
    
    // global functions here
 
