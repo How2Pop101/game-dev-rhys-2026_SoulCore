@@ -22,7 +22,7 @@ async function task(i) {
   console.log('action ' + i + ' complete');
 }
 function checkHP(){
-    if(bossHP>0){
+    if(bossHP<=9){
        if(thresholdA == false){
           load()
          
@@ -64,7 +64,7 @@ function checkHP(){
     }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
- while(bossHP > 0 && bossHP < 10){
+ while(bossHP > 0){
       if(paintA == false){
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
