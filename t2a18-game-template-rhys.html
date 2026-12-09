@@ -64,7 +64,7 @@ function checkHP(){
     }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
- while(bossHP > 0){
+ while(bossHP > 0 && bossHP < 10){
       if(paintA == false){
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
@@ -183,7 +183,7 @@ function theWorldRevolving(){
    let bossHit1 = new sound('audio/00000 - WAV_0_GUESS_SE_YyOmen_MarxSoul_Attack1.bfwav.wav')
    let bossHit2 = new sound('audio/[9] WAV_9_GUESS_SE_YyTEggCatcher_EatBombExplode.wav')
    let collect = new sound('audio/[7] WAV_7_GUESS_SE_YyTEggCatcher_EatEgg.wav')
-   let paintHit = new sounc('audio/00001 - WAV_1_GUESS_SE_YyOmen_Nightmare_Attack2.bfwav.wav')
+   let paintHit = new sound('audio/00001 - WAV_1_GUESS_SE_YyOmen_Nightmare_Attack2.bfwav.wav')
    
    // global functions here
 
