@@ -22,7 +22,7 @@ async function task(i) {
   console.log('action ' + i + ' complete');
 }
 function checkHP(){
-    if(bossHP<=9){
+    if(bossHP>0){
        if(thresholdA == false){
           load()
          
@@ -69,30 +69,35 @@ async function load () { // We need to wrap the loop into an async function for 
             document.getElementById('hitbox03').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox03').style.left = Math.floor(Math.random()*1876) + 'px'
             paintA = true
+            summonPaint1.play()
             await task(1)
       }
       else if(paintB == false){
             document.getElementById('hitbox04').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox04').style.left = Math.floor(Math.random()*1876) + 'px'
             paintB = true
+            summonPaint2.play()
             await task(2)
       }
       else if(paintC == false){
             document.getElementById('hitbox05').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox05').style.left = Math.floor(Math.random()*1876) + 'px'
             paintC = true
+            summonPaint1.play()
             await task(3)
       }
       else if(paintD == false){
             document.getElementById('hitbox06').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox06').style.left = Math.floor(Math.random()*1876) + 'px'
             paintD = true
+            summonPaint2.play()
             await task(4)
       }
       else if(paintE == false){
             document.getElementById('hitbox07').style.top = Math.floor(Math.random()*1076) + 'px'
             document.getElementById('hitbox07').style.left = Math.floor(Math.random()*1876) + 'px'
             paintE = true
+            summonPaint1.play()
             await task(5)
       }
       else{await task (6)
@@ -173,6 +178,12 @@ function theWorldRevolving(){
    let barrierField = false
    let barrierPlayer = false
    let barLevel = 0
+   let summonPaint1 = new sound('audio/00000 - WAV_0_GUESS_SE_YyOmen_Marx_Attack1.bfwav.wav')
+   let summonPaint2 = new sound('audio/00001 - WAV_1_GUESS_SE_YyOmen_Marx_Attack2.bfwav.wav')
+   let bossHit1 = new sound('audio/00000 - WAV_0_GUESS_SE_YyOmen_MarxSoul_Attack1.bfwav.wav')
+   let bossHit2 = new sound('audio/[9] WAV_9_GUESS_SE_YyTEggCatcher_EatBombExplode.wav')
+   let collect = new sound('audio/[7] WAV_7_GUESS_SE_YyTEggCatcher_EatEgg.wav')
+   let paintHit = new sounc('audio/00001 - WAV_1_GUESS_SE_YyOmen_Nightmare_Attack2.bfwav.wav')
    
    // global functions here
 
@@ -248,6 +259,8 @@ function loss(){
 function myCheckHit(){
    if ( myHitOther('hitbox01','hitbox02') ){  
       if(barrierPlayer == true){
+         bossHit1.play()
+         bossHit2.play()
          document.getElementById('myImg01').src = "Images/LawfulGood.png"
          document.getElementById('myImg01').style.left = 800 +'px'
          document.getElementById('myImg01').style.top = 200 + 'px'
@@ -267,36 +280,42 @@ function myCheckHit(){
    else if(myHitOther('hitbox01','hitbox03')){
       slow()
       paintA = false
+      paintHit.play()
       setTimeout(unslow, 10000)
       document.getElementById('hitbox03').style.top = -9000 + 'px'
       
    } else if(myHitOther('hitbox01','hitbox04')){
       slow()
       paintB = false
+      paintHit.play()
       setTimeout(unslow, 10000)
       document.getElementById('hitbox04').style.top = -9000 + 'px'
       
    } else if(myHitOther('hitbox01','hitbox05')){
       slow()
       paintC = false
+      paintHit.play()
       setTimeout(unslow, 10000)
       document.getElementById('hitbox05').style.top = -9000 + 'px'
       
    } else if(myHitOther('hitbox01','hitbox06')){
       slow()
       paintD = false
+      paintHit.play()
       setTimeout(unslow, 10000)
       document.getElementById('hitbox06').style.top = -9000 + 'px'
       
    } else if(myHitOther('hitbox01','hitbox07')){
       slow()
       paintE = false
+      paintHit.play()
       setTimeout(unslow, 10000)
       document.getElementById('hitbox07').style.top = -9000 + 'px'
       
    } else if(myHitOther('hitbox01', 'hitbox08')){
       barLevel +=1
       barrierField = false
+      collect.play()
        document.getElementById('hitbox08').style.top = -9000 + 'px'
       if (barLevel >= 4){
          barrierPlayer = true
