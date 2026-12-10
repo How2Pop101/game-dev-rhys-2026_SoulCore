@@ -30,55 +30,55 @@ function checkHP(){
           console.log('first threshold broken!')
           thresholdA = true
           bgs = 2
-         document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+         document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
        }
     }
     if(bossHP==8){
        cooldown=9000
        bgs = 3
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==7){
        cooldown=8000
        bgs = 4
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==6){
        cooldown=7000
        bgs = 5
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==5){
        cooldown=6000
        bgs = 6
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==4){
        cooldown=5000
        bgs = 7
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==3){
        cooldown=4000
        bgs = 8
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==2){
        cooldown=3000
        bgs = 9
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    
     if(bossHP==1){
        cooldown=2000
        bgs = 10
-       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = '<h2 align=left>Boss Hp: ' + bossHP + '/10</h2>'
     }
    if(bossHP<=0){
        cooldown=1000000
@@ -349,7 +349,7 @@ function myCheckHit(){
       barLevel +=1
       barrierField = false
       collect.play()
-      document.getElementById('div01').innerHTML = 'Star Charge: ' + barLevel + '/4'
+      document.getElementById('div01').innerHTML = '<h2 align=left>Star Charge: ' + barLevel + '/4</h2>'
        document.getElementById('hitbox08').style.top = -9000 + 'px'
       if (barLevel >= 4){
          barrierPlayer = true
