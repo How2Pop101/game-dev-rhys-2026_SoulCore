@@ -25,6 +25,7 @@ function checkHP(){
     if(bossHP<=9){
        if(thresholdA == false){
           load()
+          loadC()
          
           music.play()
           console.log('first threshold broken!')
@@ -140,6 +141,41 @@ async function loadB () { // We need to wrap the loop into an async function for
     await task (7)
  }
 }
+async function loadC () { // We need to wrap the loop into an async function for this to work
+ while(bossHP > 0){
+      if(ballA == false){
+            document.getElementById('hitbox09').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox09').style.left = Math.floor(Math.random()*1876) + 'px'
+            summonPaint1.play()
+            await task(1)
+      }
+      else if(ballB == false){
+            document.getElementById('hitbox10').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox10').style.left = Math.floor(Math.random()*1876) + 'px'
+            summonPaint2.play()
+            await task(2)
+      }
+      else if(ballC == false){
+            document.getElementById('hitbox11').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox11').style.left = Math.floor(Math.random()*1876) + 'px'
+            summonPaint1.play()
+            await task(3)
+      }
+      else if(ballD == false){
+            document.getElementById('hitbox12').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox12').style.left = Math.floor(Math.random()*1876) + 'px'
+            summonPaint2.play()
+            await task(4)
+      }
+      else if(ballE == false){
+            document.getElementById('hitbox13').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox13').style.left = Math.floor(Math.random()*1876) + 'px'
+            summonPaint1.play()
+            await task(5)
+      }
+      else{await task (6)
+      }
+   }
 function timer(ms) { return new Promise(res => setTimeout(res, ms)); }
    
 function slow(){
@@ -199,6 +235,11 @@ function theWorldRevolving(){
    let paintC = false
    let paintD = false
    let paintE = false
+   let ballA = false
+   let ballB = false
+   let ballC = false
+   let ballD = false
+   let ballE = false
    let thresholdA = false
    let cooldown = 10000
    let barrierField = false
@@ -309,6 +350,38 @@ function myCheckHit(){
          gameOver = true
       } 
    }
+   else if ( myHitOther('hitbox01','hitbox09') ){  
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+   }
+   else if ( myHitOther('hitbox01','hitbox10') ){  
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+   }
+   else if ( myHitOther('hitbox01','hitbox11') ){  
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+   }
+   else if ( myHitOther('hitbox01','hitbox12') ){  
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+   }
+   else if ( myHitOther('hitbox01','hitbox13') ){  
+         music.stop()
+         hit.play()
+         setTimeout(loss, 3600)
+         gameOver = true
+   }
+
+                     
    //paint hitboxes
    else if(myHitOther('hitbox01','hitbox03')){
       slow()
@@ -375,6 +448,11 @@ function myCheckHit(){
 <img id="hitbox06" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
 <img id="hitbox07" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
 <img id="hitbox08" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="images/Meticon.png">
+<img id="hitbox09" style="Position:absolute; width:240px; height:240px; top:-9000px; left:813px;" src="Images/BossBall.png">
+<img id="hitbox10" style="Position:absolute; width:240px; height:240px; top:-9000px; left:813px;" src="Images/BossBall.png">
+<img id="hitbox11" style="Position:absolute; width:240px; height:240px; top:-9000px; left:813px;" src="Images/BossBall.png">
+<img id="hitbox12" style="Position:absolute; width:240px; height:240px; top:-9000px; left:813px;" src="Images/BossBall.png">
+<img id="hitbox13" style="Position:absolute; width:240px; height:240px; top:-9000px; left:813px;" src="Images/BossBall.png">
 
 
 <img id="myImg01" style="position:absolute; width:150px; height:150px; top:200px; left:800px;"  src="Images/LawfulGood.png">
