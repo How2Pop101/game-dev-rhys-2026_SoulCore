@@ -30,60 +30,63 @@ function checkHP(){
           console.log('first threshold broken!')
           thresholdA = true
           bgs = 2
-         document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+         document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
        }
     }
     if(bossHP==8){
        cooldown=9000
        bgs = 3
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==7){
        cooldown=8000
        bgs = 4
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==6){
        cooldown=7000
        bgs = 5
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==5){
        cooldown=6000
        bgs = 6
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==4){
        cooldown=5000
        bgs = 7
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==3){
        cooldown=4000
        bgs = 8
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==2){
        cooldown=3000
        bgs = 9
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    
     if(bossHP==1){
        cooldown=2000
        bgs = 10
-       document.getElementById('div02').innerHTML = 'BossHp: ' + bossHP + '/10'
+       document.getElementById('div02').innerHTML = 'Boss Hp: ' + bossHP + '/10'
     }
    if(bossHP<=0){
        cooldown=1000000
        bgs = 1
       document.getElementById('div02').innerHTML = ''
+      document.getElementById('div01').innerHTML = ''
+      document.getElementById('hitbox02').style.top = -9000 + 'px'
+      document.getElementById('myImg02').style.top = -9000 + 'px'
     }
 }
 async function load () { // We need to wrap the loop into an async function for this to work
@@ -363,9 +366,7 @@ function myCheckHit(){
 
 
 </script>
-<input type=button onclick="{
-   bossHP -= 1
-}">
+
 <img id="hitbox01" style="position:absolute; width:100px; height:80px; top:260px; left:840px;" src="Images/Backgrounds/BG.png">
 <img id="hitbox02" style="position:absolute; width:124px; height:124px; top:13px; left:813px;" src="Images/Backgrounds/BG.png">
 <img id="hitbox03" style="position:absolute; width:50px; height:50px; top:-9000px; left:813px;" src="Images/LaserA.png">
@@ -378,6 +379,6 @@ function myCheckHit(){
 
 <img id="myImg01" style="position:absolute; width:150px; height:150px; top:200px; left:800px;"  src="Images/LawfulGood.png">
 <img id="myImg02" style="position:absolute; width:150px; height:150px; top:0px; left:800px;" src="Images/ChaoticEvil.png">
-<div id='div01' style="color:white;">Star Charge: 0/4</div>
-<div id='div02' style="color:white;">Boss HP: 10/10</div>
+<div id='div01' style="color:white;"><h2 align=left>Star Charge: 0/4</h2></div>
+<div id='div02' style="color:white;"><h2 align=right>Boss HP: 10/10</h2></div>
 
