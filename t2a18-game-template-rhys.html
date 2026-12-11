@@ -375,6 +375,12 @@ function loss(){
    gameOver = false
 }
 
+function win(){
+   alert('Congrats! You Win!')
+   location = 'index.html'
+   gameOver = false
+}
+
 function myCheckHit(){
    if ( myHitOther('hitbox01','hitbox02') ){  
       if(barrierPlayer == true){
@@ -480,6 +486,12 @@ function myCheckHit(){
          document.getElementById('myImg01').src = "images/Galacta.png"
       }
    }
+      if ( myHitOther('hitbox01','warning') ){  
+      if(bossHP =< 0){
+         music.stop()
+         win()
+         gameOver = true
+      } 
 
 
    // more if statements here like the above
