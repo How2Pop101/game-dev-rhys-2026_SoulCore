@@ -146,12 +146,16 @@ async function load () { // We need to wrap the loop into an async function for 
       }
    }
 }
+function placeBarrier(){
+   document.getElementById('hitbox08').style.top = Math.floor(Math.random()*1076) + 'px'
+            document.getElementById('hitbox08').style.left = Math.floor(Math.random()*1876) + 'px'
+            barrierField = true
+}
 async function loadB () { // We need to wrap the loop into an async function for this to work
  while(bossHP > 0){
     if(barrierField == false && barrierPlayer == false){
-            document.getElementById('hitbox08').style.top = Math.floor(Math.random()*1076) + 'px'
-            document.getElementById('hitbox08').style.left = Math.floor(Math.random()*1876) + 'px'
-            barrierField = true
+         placeBarrier()
+          myCheckHit()
     }
     await task (7)
  }
@@ -436,6 +440,28 @@ function myCheckHit(){
          hit.play()
          setTimeout(loss, 3600)
          gameOver = true
+   }
+
+      
+   else if ( myHitOther('hitbox08','hitbox09') ){  
+      placeBarrier()
+      myCheckHit()
+   }
+   else if ( myHitOther('hitbox08','hitbox10') ){  
+      placeBarrier()
+      myCheckHit()
+   }
+   else if ( myHitOther('hitbox08','hitbox11') ){  
+      placeBarrier()
+      myCheckHit()
+   }
+   else if ( myHitOther('hitbox08','hitbox12') ){  
+      placeBarrier()
+      myCheckHit()
+   }
+   else if ( myHitOther('hitbox08','hitbox13') ){  
+      placeBarrier()
+      myCheckHit()
    }
 
                      
